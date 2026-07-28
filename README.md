@@ -300,5 +300,5 @@ MIT License — veja [LICENSE](LICENSE) para detalhes.
 
 **Jose Raimundo Germano de Albuquerque**
 
-- LinkedIn: [linkedin.com/in/seu-perfil](https://www.linkedin.com/in/joseraimundo-dev/)
+- LinkedIn: [linkedin.com/in/joseraimundo-dev](https://www.linkedin.com/in/joseraimundo-dev/)
 - GitHub: [github.com/Raimundo-14](https://github.com/Raimundo-14)
