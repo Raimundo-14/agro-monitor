@@ -37,14 +37,11 @@ Streamlit Dashboard + FastAPI
 
 ## Demonstracao
 
-| Servico | URL |
-|---|---|
-| Dashboard | https://agro.jrautomacao.cloud |
-| API Docs | https://api.jrautomacao.cloud/docs |
-| MinIO Console | https://minio.jrautomacao.cloud |
-| Airflow | https://airflow.jrautomacao.cloud |
+O projeto esta em producao em VPS Ubuntu 24.04 com Traefik + HTTPS + UFW.
 
----
+Para acesso ao ambiente de demonstracao, entre em contato via LinkedIn ou abra uma issue no repositorio.
+
+## Demonstracao
 
 ## Arquitetura
 
