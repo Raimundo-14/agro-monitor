@@ -139,8 +139,8 @@ with st.sidebar:
                         st.rerun()
                     else:
                         st.error("E-mail ou senha incorretos")
-                except:
-                    st.error("Erro ao conectar na API")
+                except requests.exceptions.RequestException as e:
+                    st.error(f"Erro ao conectar na API: {e}")
         else:
             nome  = st.text_input("Nome completo")
             email = st.text_input("E-mail", key="cad_email")
@@ -157,8 +157,8 @@ with st.sidebar:
                         st.success("Cadastro realizado! Faça login.")
                     else:
                         st.error(r.json().get("detail", "Erro ao cadastrar"))
-                except:
-                    st.error("Erro ao conectar na API")
+                except requests.exceptions.RequestException as e:
+                    st.error(f"Erro ao conectar na API: {e}")
 
 
 # ============================================================
@@ -292,7 +292,6 @@ EXPLICACOES_ALERTA = {
 }
 
 def mostrar_explicacoes(alertas_texto: list):
-    """Mostra explicações dos alertas em linguagem simples."""
     tipos_detectados = []
     for alerta in alertas_texto:
         for tipo, info in EXPLICACOES_ALERTA.items():
@@ -350,7 +349,6 @@ def tela_recomendacao():
                     sev_cor = {"critico": "🔴", "atencao": "🟡", "normal": "🟢"}
                     sev     = rec.get("severidade", "normal")
 
-                    # Situação com explicação
                     st.markdown(f"## {sev_cor.get(sev,'🟢')} Situação: {sev.upper()}")
 
                     if sev == "critico":
@@ -362,7 +360,6 @@ def tela_recomendacao():
 
                     st.divider()
 
-                    # Solo e Clima
                     col_solo, col_clima = st.columns(2)
                     with col_solo:
                         st.markdown("### 🌱 Solo")
@@ -383,13 +380,11 @@ def tela_recomendacao():
                         c1.metric("Vento", f"{clima.get('vento_kmh') or 'N/D'} km/h")
                         c2.metric("ETo", f"{clima.get('eto_mm') or 'N/D'}mm/dia")
 
-                    # Alertas
                     if rec.get("alertas"):
                         st.divider()
                         st.markdown("### ⚠️ Alertas detectados")
                         for alerta in rec["alertas"]:
                             st.error(alerta)
-                        # Explicações em linguagem simples
                         mostrar_explicacoes(rec["alertas"])
 
                     if rec.get("observacoes"):
@@ -398,11 +393,10 @@ def tela_recomendacao():
                         for obs in rec["observacoes"]:
                             st.info(obs)
 
-                    # Defensivos por categoria
                     st.divider()
                     total = rec.get("total_defensivos", 0)
                     st.markdown(f"### 🧪 Defensivos registrados — {total} produtos")
-                    st.caption("Top 3 por categoria, ordenados do menos tóxico para o mais tóxico. Clique em 'Ver mais' para buscar outros produtos.")
+                    st.caption("Top 3 por categoria, ordenados do menos tóxico para o mais tóxico.")
 
                     categorias = rec.get("categorias_defensivos", [])
                     if categorias:
